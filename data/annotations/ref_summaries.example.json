@@ -1,0 +1,7 @@
+{
+  "_comment": "Copy to ref_summaries.json. One entry per gold chapter you summarise (aim for ~15 total). start/end are the gold chapter times in seconds. Write 2-3 sentence reference summaries in your own words.",
+  "lecture01": [
+    {"start": 0,   "end": 420, "summary": "Your 2-3 sentence summary of chapter 1."},
+    {"start": 420, "end": 905, "summary": "Your 2-3 sentence summary of chapter 2."}
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "_comment": "Copy to wer_excerpts.json. For each lecture, correct a 3-5 minute stretch of the transcript by hand, save it as a .txt under data/ref_transcripts/, and give its [start, end) in seconds. Write numbers the way Whisper does (digits) or the normaliser will not match them.",
+  "lecture01": {"start": 600, "end": 900, "condition": "clean",  "ref_file": "ref_transcripts/lecture01_600_900.txt"},
+  "lecture02": {"start": 300, "end": 600, "condition": "clean",  "ref_file": "ref_transcripts/lecture02_300_600.txt"},
+  "lecture03": {"start": 900, "end": 1200, "condition": "noisy", "ref_file": "ref_transcripts/lecture03_900_1200.txt"}
+}

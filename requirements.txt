@@ -1,0 +1,12 @@
+transformers>=4.40
+torch
+sentence-transformers
+sentencepiece
+gradio
+numpy
+soundfile
+jiwer
+evaluate
+rouge_score
+pytest
+# System dependency (not pip): ffmpeg, needed to decode mp3/m4a/mp4 -> `apt install ffmpeg` / `brew install ffmpeg`

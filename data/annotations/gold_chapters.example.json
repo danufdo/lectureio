@@ -1,0 +1,8 @@
+{
+  "_comment": "Copy to gold_chapters.json. Key = audio file name without extension. boundaries_sec = times where a NEW chapter starts (do not list 0). Use split=dev for lectures you tune on and split=test for held-out lectures (hold out at least 2).",
+  "lecture01": {"split": "dev",  "duration_sec": 3000, "boundaries_sec": [420, 905, 1500, 2100, 2650]},
+  "lecture02": {"split": "dev",  "duration_sec": 2700, "boundaries_sec": [510, 1130, 1760, 2300]},
+  "lecture03": {"split": "dev",  "duration_sec": 3300, "boundaries_sec": [600, 1250, 1900, 2500]},
+  "lecture04": {"split": "test", "duration_sec": 2900, "boundaries_sec": [480, 1020, 1700, 2350]},
+  "lecture05": {"split": "test", "duration_sec": 2400, "boundaries_sec": [390, 870, 1500, 1980]}
+}
