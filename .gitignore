@@ -1,8 +1,61 @@
+# Python
 __pycache__/
+*.py[cod]
+*.egg-info/
 .pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Virtual environments / local config
 .venv/
+venv/
+.env
+.env.*
+!.env.example
+
+# Node / frontend build artifacts
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+playwright-report/
+test-results/
+
+# Generated outputs (keep directory placeholders)
+outputs/*
+!outputs/.gitkeep
+results/*
+!results/.gitkeep
+
+# Local recordings / media / archives (do not commit)
+Audio/
 data/audio/*
 !data/audio/.gitkeep
-outputs/*.anki.csv
-*.pyc
+*.wav
+*.mp3
+*.m4a
+*.mp4
+*.webm
+*.ogg
+*.opus
+*.flac
+*.aac
+*.mkv
+*.mov
+*.zip
+*.tar
+*.tar.gz
+
+# Local runtime / temp data
+*.sqlite3
+*.db
+/tmp/
+
+# OS / editor
 .DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo

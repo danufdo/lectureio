@@ -21,7 +21,7 @@ class Config:
     min_chapter_sentences: int = 8
     min_depth: float = 0.05  # absolute depth floor; stops spurious chapters in homogeneous text
     smooth_k: int = 1  # moving-average half-width over gap similarities
-    num_chapters: int | None = None  # force an exact count (overrides alpha)
+    num_chapters: int | None = None  # force an exact chapter count (1 -> no boundaries); overrides alpha
 
     # Summarisation
     summary_max_input_tokens: int = 800
@@ -34,3 +34,7 @@ class Config:
     candidate_multiplier: int = 2  # generate N * cards_per_chapter, keep the best N
     dedup_threshold: float = 0.85
     min_answer_support: float = 0.5  # fraction of answer content words found in the source context
+    min_question_words: int = 5
+    max_question_words: int = 30
+    min_answer_words: int = 1
+    max_answer_words: int = 60
