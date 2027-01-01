@@ -61,3 +61,36 @@ def test_build_chapters():
     assert [c["last_sentence"] for c in chapters] == [3, 6, 9]
     assert chapters[1]["start"] == 4.0 and chapters[1]["end"] == 7.0
     assert ch.build_chapters([], []) == []
+
+
+def test_exact_num_chapters_one_means_no_boundaries():
+    emb = synthetic_embeddings()
+    assert ch.segment_embeddings(emb, window=5, num_chapters=1) == []
+    assert ch.segment_embeddings(emb, window=5, num_chapters=0) == []
+    assert ch.segment_embeddings(emb, window=5, num_chapters=-3) == []
+
+
+def test_exact_num_chapters_achievable_with_tight_spacing():
+    emb = synthetic_embeddings(blocks=(6, 6, 6, 6, 6, 6))
+    for k in (2, 3, 4, 6):
+        bounds = ch.segment_embeddings(
+            emb, window=3, num_chapters=k, min_chapter_sentences=8
+        )
+        assert len(bounds) == k - 1
+        assert bounds == sorted(set(bounds))
+        assert all(0 < b < len(emb) for b in bounds)
+
+
+def test_exact_num_chapters_capped_by_available_gaps():
+    emb = synthetic_embeddings(blocks=(10,))
+    bounds = ch.segment_embeddings(emb, window=3, num_chapters=50)
+    assert len(bounds) == 9
+    assert bounds == list(range(1, 10))
+
+
+def test_build_chapters_filters_invalid_boundaries():
+    sents = [{"text": f"s{i}", "start": float(i), "end": float(i + 1)} for i in range(6)]
+    chapters = ch.build_chapters(sents, [0, 3, 3, 6, -2, 2])
+    assert [c["first_sentence"] for c in chapters] == [0, 2, 3]
+    assert [c["last_sentence"] for c in chapters] == [1, 2, 5]
+    assert all(c["text"].strip() for c in chapters)

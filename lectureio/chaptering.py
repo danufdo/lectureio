@@ -84,26 +84,47 @@ def pick_boundaries(
     if n_gaps == 0:
         return []
     n_sent = n_gaps + 1
-    if num_chapters is not None:
-        target = max(int(num_chapters) - 1, 0)
-        threshold = -np.inf
-    else:
-        target = None
-        threshold = max(depths.mean() + alpha * depths.std(), min_depth)
+    order = np.argsort(-depths, kind="stable")
+    min_sep = max(1, int(min_chapter_sentences))
 
-    chosen: list[int] = []
-    for g in np.argsort(-depths):
+    if num_chapters is not None:
+        target = min(max(int(num_chapters) - 1, 0), n_gaps)
+        if target == 0:
+            return []
+        # First pick the deepest gaps respecting the minimum chapter spacing.
+        spaced: list[int] = []
+        for g in order:
+            s = int(g) + 1
+            if s < min_sep or n_sent - s < min_sep:
+                continue
+            if any(abs(s - c) < min_sep for c in spaced):
+                continue
+            spaced.append(s)
+            if len(spaced) >= target:
+                return sorted(spaced)
+        # Not enough well-spaced gaps: fill with the next deepest valid interior gaps
+        # so the requested count is achievable whenever enough sentences exist.
+        chosen = set(spaced)
+        for g in order:
+            s = int(g) + 1
+            if 1 <= s <= n_gaps:
+                chosen.add(s)
+                if len(chosen) >= target:
+                    break
+        return sorted(chosen)
+
+    threshold = max(depths.mean() + alpha * depths.std(), min_depth)
+    chosen_spaced: list[int] = []
+    for g in order:
         if depths[g] <= threshold:
             break
         s = int(g) + 1
-        if s < min_chapter_sentences or n_sent - s < min_chapter_sentences:
+        if s < min_sep or n_sent - s < min_sep:
             continue
-        if any(abs(s - c) < min_chapter_sentences for c in chosen):
+        if any(abs(s - c) < min_sep for c in chosen_spaced):
             continue
-        chosen.append(s)
-        if target is not None and len(chosen) >= target:
-            break
-    return sorted(chosen)
+        chosen_spaced.append(s)
+    return sorted(chosen_spaced)
 
 
 def segment_embeddings(
@@ -142,8 +163,12 @@ def fixed_time_boundaries(sentences: list[dict], seconds: float) -> list[int]:
 def build_chapters(sentences: list[dict], boundaries: list[int]) -> list[dict]:
     if not sentences:
         return []
-    starts = [0] + list(boundaries)
-    ends = list(boundaries) + [len(sentences)]
+    valid = sorted({
+        int(b) for b in boundaries
+        if isinstance(b, (int, np.integer)) and 1 <= int(b) < len(sentences)
+    })
+    starts = [0] + valid
+    ends = valid + [len(sentences)]
     chapters = []
     for i, (a, b) in enumerate(zip(starts, ends), start=1):
         seg = sentences[a:b]

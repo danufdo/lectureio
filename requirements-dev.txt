@@ -1,0 +1,2 @@
+# Lightweight unit/API development environment without model weights frameworks.
+-e .[api,dev]
